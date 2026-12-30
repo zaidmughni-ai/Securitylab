@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#fff;color:#1b1b1b;font-size:14px;display:flex;flex-direction:column;min-height:100vh}
+.top{position:sticky;top:0;background:#fff;border-bottom:1px solid #e6e6e6;z-index:10}
+.top-in{max-width:1080px;margin:auto;height:56px;padding:0 20px;display:flex;align-items:center;gap:30px}
+.brand{font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px}.brand svg{width:21px;height:21px}
+.nav{display:flex;gap:22px;font-size:13.5px;color:#3b3b3b}.nav b{border-bottom:2px solid #1b1b1b;padding-bottom:3px}
+.pts{margin-left:auto;font-size:13px;color:#605e5c}.pts b{color:#1b1b1b}
+main{flex:1}.wrap{max-width:1080px;margin:auto;padding:34px 20px 64px}
+h1{font-size:28px;font-weight:600;margin:0}.lead{color:#605e5c;margin:8px 0 0;font-size:14.5px}
+.progress{margin-top:24px;background:#fafafa;border:1px solid #e6e6e6;border-radius:4px;padding:16px 18px}
+.progress div{display:flex;justify-content:space-between;font-size:12.5px;color:#605e5c;margin-bottom:9px}
+.bar{height:4px;background:#e6e6e6}.fill{height:100%;background:#1b1b1b;width:0;transition:width .4s}
+.search{width:100%;margin-top:18px;border:1px solid #8a8886;border-radius:2px;padding:10px 12px;font-size:14px;outline:none;font-family:inherit}
+.filters{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.chip{background:#fff;border:1px solid #c8c6c4;color:#3b3b3b;border-radius:99px;padding:7px 15px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip.active{background:#1b1b1b;border-color:#1b1b1b;color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:18px}
+.lab{background:#fff;border:1px solid #e6e6e6;border-radius:4px;padding:20px;text-align:left;color:inherit;font:inherit;cursor:pointer;box-shadow:0 1.6px 3.6px rgba(0,0,0,.08)}
+.lab:hover{box-shadow:0 6.4px 14.4px rgba(0,0,0,.13);transform:translateY(-2px)}
+.lab-top{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.icon{width:38px;height:38px;border-radius:4px;background:#f3f2f1;display:grid;place-items:center}.icon svg{width:20px;height:20px}
+.cat{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#605e5c}
+.solved{margin-left:auto;font-size:11.5px;font-weight:600;color:#107c10}
+.lab-name{font-weight:600;font-size:16px}.lab-desc{color:#605e5c;font-size:13.5px;margin-top:6px;line-height:1.55}
+.lab-foot{display:flex;gap:7px;margin-top:16px}.tag{font-size:11px;font-weight:600;padding:4px 9px;border:1px solid #e6e6e6;color:#605e5c;background:#fafafa}
+.easy{color:#107c10}.med{color:#986f0b}.hard{color:#c50f1f}
+.back{background:none;border:none;cursor:pointer;font-size:13.5px;font-weight:600;padding:0;margin-bottom:20px;font-family:inherit}
+.panel{background:#fff;border:1px solid #e6e6e6;border-radius:4px;padding:24px;margin-bottom:16px;box-shadow:0 1.6px 3.6px rgba(0,0,0,.08)}
+.panel h2{font-size:16px;font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.step{width:23px;height:23px;border-radius:50%;background:#1b1b1b;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.learn,.task{color:#3b3b3b;line-height:1.75;margin:0;font-size:14.5px}
+.learn code,details code{background:#f3f2f1;padding:2px 6px;font-family:Consolas,monospace;font-size:12.5px;word-break:break-all}
+label{display:block;font-size:12.5px;font-weight:600;margin:20px 0 7px}
+input.field{width:100%;border:1px solid #8a8886;border-radius:2px;padding:10px 12px;font-size:14px;font-family:Consolas,monospace;outline:none}
+.btn{margin-top:12px;background:#1b1b1b;border:1px solid #1b1b1b;color:#fff;font-weight:600;font-size:14px;padding:10px 20px;border-radius:2px;cursor:pointer;font-family:inherit}
+.btn.alt{background:#fff;color:#1b1b1b;border-color:#8a8886}.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
+.term{margin-top:20px;border:1px solid #e6e6e6;border-radius:4px;overflow:hidden}
+.term-bar{background:#f3f2f1;color:#605e5c;padding:9px 13px;font-family:Consolas,monospace;font-size:12px;display:flex;justify-content:space-between;gap:12px}
+.out{background:#1b1b1b;color:#e6e6e6;padding:15px;font-family:Consolas,monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;min-height:54px}
+.ok{color:#7ee787;font-weight:700}.err{color:#ff7b72;font-weight:700}
+.flag{display:none;margin-top:14px;border:1px solid #a8dab5;background:#dff6dd;color:#107c10;padding:12px 14px;font-weight:600;font-size:13.5px}
+.flag.show{display:block}
+details{border-top:1px solid #e6e6e6;padding-top:13px;margin-top:16px;color:#605e5c;font-size:13.5px;line-height:1.65;word-break:break-word}
+summary{cursor:pointer;color:#1b1b1b;font-weight:600}.next{width:100%}
+footer{background:#f2f2f2;border-top:1px solid #e6e6e6}.foot-in{max-width:1080px;margin:auto;padding:36px 20px 26px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+.foot-brand{font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:10px}.foot-brand svg{width:20px;height:20px}
+footer p{color:#605e5c;font-size:13px;line-height:1.65;margin:0;max-width:340px}
+footer h4{font-size:13px;font-weight:600;margin:0 0 12px}footer ul{list-style:none;margin:0;padding:0}footer li{margin-bottom:9px}
+footer li button{background:none;border:none;color:#3b3b3b;font-size:13px;cursor:pointer;padding:0;font-family:inherit}
+.foot-bottom{border-top:1px solid #dedede;margin-top:28px;padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#605e5c;font-size:12.5px}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;background:#1b1b1b;color:#fff;padding:13px 16px;font-size:14px;font-weight:600;text-align:center;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:700px){.nav{display:none}.foot-grid{grid-template-columns:1fr 1fr}.wrap{padding:26px 16px 50px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="top-in">
+<div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/></svg>Security Lab</div>
+<nav class="nav"><b>Labs</b><span>Learn</span><span>About</span></nav>
+<div class="pts"><b id="pts">0</b> point</div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="foot-in"><div class="foot-grid">
+<div><div class="foot-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/></svg>Security Lab</div>
+<p>Platform latihan keamanan web berbahasa Indonesia. Semua lab berjalan sebagai simulasi di browser, tanpa server sungguhan dan tanpa data asli.</p></div>
+<div><h4>Categories</h4><ul>
+<li><button data-foot="Web">Web Security</button></li>
+<li><button data-foot="Akun">Account Security</button></li>
+<li><button data-foot="Data">Data Protection</button></li>
+<li><button data-foot="Jaringan">Network Basics</button></li></ul></div>
+<div><h4>Information</h4><ul>
+<li><button data-foot="Semua">All Labs</button></li>
+<li><button id="footEthics">Ethics &amp; Rules</button></li>
+<li><button id="footReset">Reset Progress</button></li></ul></div>
+</div>
+<div class="foot-bottom"><span>&copy; 2026 Security Lab. All rights reserved.</span>
+<span>For education only. Test only systems you own or have permission to test.</span></div>
+</div></footer>
+<div class="toast" id="toast">Lab selesai. +100 pts</div>
+<script>
+var labs=[
+["xss","Cross-Site Scripting","Web","Easy","Picu alert bertuliskan XSS.","XSS terjadi saat input ditampilkan sebagai HTML, jadi kode ikut dijalankan browser.","Gunakan textContent.","Komentar","Submit","<img src=x onerror=\"alert('XSS')\">"],
+["idor","IDOR","Web","Easy","Baca profil pengguna lain.","Server percaya pada nomor ID di URL tanpa mengecek pemiliknya.","Cek pemilik data.","","",""],
+["sqli","SQL Injection","Web","Medium","Masuk sebagai admin tanpa password.","Input digabung langsung ke query database, tanda kutip bisa mengubah querynya.","Prepared statement.","Username","Login","' OR '1'='1"],
+["nosqli","NoSQL Injection","Web","Medium","Lewati login dengan operator database.","Operator $ne artinya tidak sama dengan, dan bisa dikirim sebagai input.","Validasi tipe input.","Username","Login","{\"$ne\": null}"],
+["cmdi","Command Injection","Web","Medium","Jalankan perintah kedua setelah ping.","Titik koma memisahkan dua perintah sistem.","Jangan gabungkan input ke perintah.","Host","Ping","127.0.0.1; whoami"],
+["ssti","SSTI","Web","Medium","Buat template menghitung 7 x 7.","Input dirender sebagai template, kurung kurawal ganda dihitung server.","Jangan render input sebagai template.","Nama","Render","{{7*7}}"],
+["csrf","CSRF","Web","Medium","Kirim transfer tanpa persetujuan.","Browser otomatis mengirim cookie, situs lain bisa memanfaatkannya.","Token CSRF.","","Ambil hadiah",""],
+["traversal","Directory Traversal","Web","Medium","Baca rahasia.txt.","Tanda ../ artinya naik satu folder.","Batasi direktori file.","Nama file","Buka","../rahasia.txt"],
+["upload","File Upload","Web","Easy","Upload file yang bisa dijalankan.","Server menerima semua ekstensi, termasuk file program.","Batasi ekstensi file.","Nama file","Upload","shell.php"],
+["redirect","Open Redirect","Web","Easy","Alihkan ke situs-palsu.xyz.","Parameter tujuan pengalihan tidak diperiksa.","Izinkan tujuan terdaftar.","Parameter url","Buka","https://situs-palsu.xyz"],
+["clickjacking","Clickjacking","Web","Medium","Klik tombol tersembunyi.","Halaman sensitif ditampilkan transparan di atas tombol palsu.","Header X-Frame-Options.","","Ambil hadiah",""],
+["ssrf","SSRF","Web","Medium","Buat server membuka admin internal.","Localhost menunjuk server itu sendiri.","Blokir IP privat.","URL","Ambil","http://localhost/admin"],
+["xxe","XXE","Web","Hard","Baca file lewat XML.","Entitas eksternal XML bisa menunjuk file lokal.","Matikan entitas eksternal.","Data XML","Kirim","<!ENTITY x SYSTEM \"file:///etc/passwd\">"],
+["mass","Mass Assignment","Web","Medium","Jadikan akunmu admin.","Server menyimpan semua field yang dikirim, termasuk role.","Tentukan field yang boleh diubah.","Data pendaftaran","Daftar","{\"nama\":\"Mughni\",\"role\":\"admin\"}"],
+["race","Race Condition","Web","Hard","Pakai kupon yang sama dua kali.","Dua permintaan bersamaan lolos sebelum kupon ditandai terpakai.","Kunci transaksi.","","Pakai kupon 2x",""],
+["jwt","JWT Tampering","Akun","Medium","Ubah role token menjadi admin.","Isi token bisa diubah kalau tanda tangannya tidak diverifikasi.","Verifikasi tanda tangan.","Payload token","Kirim","{\"user\":\"mughni\",\"role\":\"admin\"}"],
+["auth","Broken Authentication","Akun","Medium","Pakai sesi berumur 90 hari.","Sesi yang tidak kedaluwarsa bisa dipakai terus.","Batasi umur sesi.","","Pakai sesi lama",""],
+["rate","Rate Limiting","Akun","Easy","Tebak PIN sampai ketemu.","PIN 4 digit hanya 10.000 kombinasi.","Kunci sementara.","","Jalankan tebakan",""],
+["password","Weak Password","Akun","Easy","Buat password skor 4/4.","Panjang, huruf besar, angka, dan simbol membuat password kuat.","Panjang dan unik.","Password","Periksa",""],
+["otp","OTP / 2FA","Akun","Easy","Minta kode, lalu verifikasi.","2FA adalah lapisan kedua setelah password.","Jangan bagikan kode OTP.","","",""],
+["phishing","Phishing","Akun","Easy","Pilih domain palsu.","Domain palsu meniru domain asli dengan angka atau kata tambahan.","Periksa domain.","","",""],
+["urlcheck","URL Inspection","Akun","Easy","Periksa URL mencurigakan.","Nama mirip merek dan domain tidak resmi adalah tanda penipuan.","Periksa domain utama.","URL","Periksa","https://g00gle-login.xyz"],
+["cookie","Cookie Flags","Akun","Medium","Cookie mana yang aman?","HttpOnly dan Secure melindungi cookie sesi.","HttpOnly, Secure, SameSite.","","",""],
+["exposure","Data Exposure","Data","Easy","Temukan password database.","Apa pun yang terkirim ke browser bisa dibaca pengguna.","Jangan kirim rahasia ke browser.","","Lihat respons API",""],
+["hash","Password Hashing","Data","Medium","Buat hash SHA-256.","Server menyimpan hash, bukan password asli.","Argon2 atau bcrypt.","Kata","Buat hash",""],
+["cors","CORS","Web","Medium","Origin mana yang aman?","Tanda bintang berarti semua situs boleh membaca respons.","Batasi origin.","","",""],
+["log","Log Analysis","Jaringan","Medium","Tentukan IP penyerang.","Kegagalan login ratusan kali adalah tanda brute force.","Pantau dan blokir IP.","","",""],
+["port","Open Ports","Jaringan","Easy","Port 443 itu layanan apa?","80 HTTP, 443 HTTPS, 22 SSH.","Tutup port tak terpakai.","","",""],
+["tls","TLS / HTTPS","Jaringan","Easy","Sertifikat mana yang ditolak?","Nama sertifikat harus sama dengan domain yang dibuka.","Periksa sertifikat.","","",""],
+["ethics","Ethics","Data","Easy","Syarat pengujian yang sah?","Tanpa izin pemilik, pengujian adalah ilegal.","Izin pemilik sistem.","","",""]
+];
+  
+var aktif=-1,filter="Semua",kodeOtp="";
+var selesai=JSON.parse(localStorage.getItem("secLabFinal")||"[]");
+function el(id){return document.getElementById(id)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function skor(){el("pts").textContent=selesai.length*100}
+function lvl(l){return l==="Easy"?"easy":l==="Medium"?"med":"hard"}
+var shield='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>';
+function home(){
+ aktif=-1;skor();
+ var kata=el("search")?el("search").value.toLowerCase():"";
+ var kat=["Semua","Web","Akun","Data","Jaringan"],cards="";
+ for(var i=0;i<labs.length;i++){
+  if(filter!=="Semua"&&labs[i][2]!==filter)continue;
+  if(labs[i][1].toLowerCase().indexOf(kata)===-1)continue;
+  cards+='<button class="lab" data-room="'+i+'"><div class="lab-top"><span class="icon">'+shield+'</span><span class="cat">'+labs[i][2]+'</span>'
+   +(selesai.indexOf(i)>-1?'<span class="solved">Solved</span>':"")+'</div>'
+   +'<div class="lab-name">'+labs[i][1]+'</div><div class="lab-desc">'+labs[i][4]+'</div>'
+   +'<div class="lab-foot"><span class="tag '+lvl(labs[i][3])+'">'+labs[i][3]+'</span><span class="tag">Learn + Task</span></div></button>';
+ }
+ el("app").innerHTML='<h1>Labs</h1><p class="lead">30 lab keamanan. Setiap lab diawali materi singkat, baru task-nya.</p>'
+  +'<div class="progress"><div><span>Progress</span><span><b>'+selesai.length+'</b> / '+labs.length+' selesai</span></div>'
+  +'<div class="bar"><div class="fill" style="width:'+(selesai.length/labs.length*100)+'%"></div></div></div>'
+  +'<input class="search" id="search" placeholder="Cari lab..." value="'+esc(kata)+'">'
+  +'<div class="filters">'+kat.map(function(k){return '<button class="chip'+(k===filter?" active":"")+'" data-filter="'+k+'">'+k+'</button>'}).join("")+'</div>'
+  +'<div class="grid">'+(cards||'<p style="color:#605e5c">Lab tidak ditemukan.</p>')+'</div>';
+ el("search").addEventListener("input",function(){var p=this.selectionStart;home();var s=el("search");s.focus();s.setSelectionRange(p,p)});
+ var f=document.querySelectorAll("[data-filter]");
+ for(var a=0;a<f.length;a++)f[a].addEventListener("click",function(){filter=this.getAttribute("data-filter");home()});
+ var r=document.querySelectorAll("[data-room]");
+ for(var b=0;b<r.length;b++)r[b].addEventListener("click",function(){openRoom(Number(this.getAttribute("data-room")))});
+}
+function pilihan(o){return '<div class="row">'+o.map(function(x){return '<button class="btn alt" data-aksi="pilih" data-nilai="'+x[1]+'">'+x[0]+'</button>'}).join("")+'</div>'}
+function openRoom(i){
+ aktif=i;skor();var l=labs[i],k="";
+ if(l[0]==="idor")k='<div class="row"><button class="btn alt" data-aksi="idor" data-nilai="122">/profil/122</button><button class="btn" data-aksi="idor" data-nilai="123">/profil/123</button><button class="btn alt" data-aksi="idor" data-nilai="124">/profil/124</button></div>';
+ else if(l[0]==="phishing")k=pilihan([["google.com","salah"],["g00gle-login.xyz","benar"]]);
+ else if(l[0]==="cookie")k=pilihan([["session=abc; Path=/","salah"],["session=abc; HttpOnly; Secure","benar"]]);
+ else if(l[0]==="cors")k=pilihan([["Allow-Origin: *","salah"],["Allow-Origin: lab.local","benar"]]);
+ else if(l[0]==="log")k='<div class="term"><div class="term-bar"><span>access.log</span></div><div class="out">192.168.1.5  login berhasil  1x\n192.168.1.9  login gagal     500x\n192.168.1.7  login berhasil  2x</div></div>'+pilihan([["192.168.1.9","benar"],["192.168.1.5","salah"]]);
+ else if(l[0]==="port")k=pilihan([["HTTPS","benar"],["SSH","salah"],["DNS","salah"]]);
+ else if(l[0]==="tls")k=pilihan([["bank.com di bank.com","salah"],["bank-palsu.xyz di bank.com","benar"]]);
+ else if(l[0]==="ethics")k=pilihan([["Sistemnya lemah","salah"],["Izin pemilik","benar"]]);
+ else if(l[0]==="otp")k='<button class="btn alt" data-aksi="kirim-otp">Kirim kode</button><label>Kode OTP</label><input class="field" id="input" inputmode="numeric" placeholder="6 digit"><button class="btn" data-aksi="cek-otp">Verifikasi</button>';
+ else if(l[7]!=="")k='<label>'+l[7]+'</label><input class="field" id="input" placeholder="Ketik di sini"><button class="btn" data-aksi="jalan">'+l[8]+'</button>';
+ else k='<button class="btn" data-aksi="jalan">'+l[8]+'</button>';
+ el("app").innerHTML='<button class="back" id="back">&larr; Semua lab</button>'
+  +'<div class="cat">'+l[2]+' &middot; '+l[3]+' &middot; Lab '+(i+1)+' dari '+labs.length+'</div>'
+  +'<h1 style="margin-top:6px">'+l[1]+'</h1><div style="height:18px"></div>'
+  +'<section class="panel"><h2><span class="step">1</span>Learn</h2><p class="learn">'+l[5]+'</p></section>'
+  +'<section class="panel"><h2><span class="step">2</span>Task</h2><p class="task">'+l[4]+'</p>'+k
+  +'<div class="term"><div class="term-bar"><span>Response</span><span id="url">lab.local/'+l[0]+'</span></div>'
+  +'<div class="out" id="out">Menunggu permintaan...</div></div>'
+  +'<div class="flag" id="flag">Lab selesai. +100 pts</div>'
+  +'<details><summary>Hint</summary>'+(l[9]?'Coba kirim: <code>'+esc(l[9])+'</code>':'Baca lagi bagian Learn di atas.')+'</details>'
+  +'<details><summary>How to fix</summary>'+l[6]+'</details>'
+  +'<button class="btn alt next" data-aksi="next">Lab berikutnya &rarr;</button></section>';
+ el("back").addEventListener("click",home);
+ var b=document.querySelectorAll("[data-aksi]");
+ for(var j=0;j<b.length;j++)b[j].addEventListener("click",function(){jalankan(this.getAttribute("data-aksi"),this.getAttribute("data-nilai"))});
+ var inp=el("input");
+ if(inp)inp.addEventListener("keydown",function(e){if(e.key==="Enter")jalankan("jalan","")});
+ if(selesai.indexOf(i)>-1)el("flag").classList.add("show");
+ window.scrollTo(0,0);
+}
+function ketik(s,t,ok){
+ var o=el("out"),p=s+"\n"+t,i=0;o.textContent="";
+ var x=setInterval(function(){i+=4;o.textContent=p.slice(0,i);
+  if(i>=p.length){clearInterval(x);
+   o.innerHTML='<span class="'+(s.indexOf("200")===0?"ok":"err")+'">'+s+'</span>\n'+esc(t);
+   if(ok)tandai();}},10);
+}
+function tandai(){
+ var baru=selesai.indexOf(aktif)===-1;
+ if(baru){selesai.push(aktif);localStorage.setItem("secLabFinal",JSON.stringify(selesai))}
+ el("flag").classList.add("show");skor();
+ if(baru){el("toast").classList.add("show");setTimeout(function(){el("toast").classList.remove("show")},2200)}
+}
+function nilai(){var i=el("input");return i?i.value.trim():""}
+function jalankan(a,d){
+ var id=labs[aktif][0],v=nilai();
+ if(a==="next"){openRoom((aktif+1)%labs.length);return}
+ if(a==="pilih"){d==="benar"?ketik("200 OK","Jawaban benar.",true):ketik("400 Bad Request","Jawaban salah.",false);return}
+ if(a==="idor"){var o={"122":"Budi\nNilai: 70","123":"Mughni (kamu)\nNilai: 100","124":"Siti\nNilai: 85"};
+  el("url").textContent="lab.local/idor/profil/"+d;
+  ketik("200 OK","GET /profil/"+d+"\n\n"+o[d],d!=="123");return}
+ if(a==="kirim-otp"){kodeOtp=String(Math.floor(100000+Math.random()*900000));ketik("200 OK","Kode terkirim: "+kodeOtp,false);return}
+ if(a==="cek-otp"){kodeOtp&&v===kodeOtp?ketik("200 OK","Verifikasi berhasil.",true):ketik("401 Unauthorized","Kode salah.",false);return}
+ if(id==="xss"){el("out").innerHTML='<span class="ok">200 OK</span>\nKomentar tersimpan:\n'+v;
+  if(v.indexOf("onerror")>-1)setTimeout(tandai,300)}
+ else if(id==="sqli")v.indexOf("' OR '1'='1")>-1?ketik("200 OK","Login berhasil sebagai admin.",true):ketik("401 Unauthorized","Login gagal.",false);
+ else if(id==="nosqli")v.indexOf("$ne")>-1?ketik("200 OK","Login berhasil sebagai admin.",true):ketik("401 Unauthorized","Login gagal.",false);
+ else if(id==="cmdi")v.indexOf(";")>-1?ketik("200 OK","PING 127.0.0.1\nuid=33(www-data)",true):ketik("200 OK","PING "+v+"\n1 received",false);
+ else if(id==="ssti")v.indexOf("{{7*7}}")>-1?ketik("200 OK","Halo, 49",true):ketik("200 OK","Halo, "+v,false);
+ else if(id==="csrf")ketik("200 OK","POST /transfer\nJumlah: 100000\nTanpa persetujuan pengguna.",true);
+ else if(id==="traversal")v.indexOf("../")>-1?ketik("200 OK","rahasia.txt:\nData internal server.",true):ketik("200 OK","File dibuka: "+v,false);
+ else if(id==="upload")/\.php$/i.test(v)?ketik("200 OK",v+" diterima. File dapat dijalankan server.",true):ketik("200 OK",v+" diterima.",false);
+ else if(id==="redirect")ketik("302 Found","Location: "+v,v.indexOf("situs-palsu")>-1);
+ else if(id==="clickjacking")ketik("200 OK","Klik masuk ke tombol tersembunyi.\nPOST /transfer",true);
+ else if(id==="ssrf")v.indexOf("localhost")>-1?ketik("200 OK","Halaman admin internal terbuka.",true):ketik("200 OK","Server mengambil: "+v,false);
+ else if(id==="xxe")v.indexOf("SYSTEM")>-1?ketik("200 OK","root:x:0:0:root:/root:/bin/bash",true):ketik("200 OK","XML diterima.",false);
+ else if(id==="mass")v.indexOf('"admin"')>-1?ketik("200 OK","Akun dibuat.\nRole: admin",true):ketik("200 OK","Akun dibuat.\nRole: user",false);
+ else if(id==="race")ketik("200 OK","Permintaan 1: kupon dipakai\nPermintaan 2: kupon dipakai",true);
+ else if(id==="jwt")v.indexOf('"admin"')>-1?ketik("200 OK","Token diterima.\nRole: admin",true):ketik("200 OK","Token diterima.\nRole: user",false);
+ else if(id==="auth")ketik("200 OK","GET /akun\nSesi 90 hari masih diterima.",true);
+ else if(id==="rate")ketik("200 OK","1235 percobaan\nPIN ditemukan: 1234",true);
+ else if(id==="password"){var s=0;
+  if(v.length>=12)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+  ketik(s===4?"200 OK":"400 Bad Request","Skor: "+s+"/4",s===4)}
+ else if(id==="urlcheck"){var t=[];
+  if(v.indexOf("@")>-1)t.push("ada @");
+  if(v.indexOf("g00gle")>-1)t.push("meniru Google");
+  if(/\.xyz$/i.test(v))t.push("domain .xyz");
+  ketik(t.length?"200 OK":"400 Bad Request",t.length?"Mencurigakan: "+t.join(", "):"Tidak ada tanda umum.",t.length>0)}
+ else if(id==="exposure")ketik("200 OK",'{\n  "nama": "Mughni",\n  "db_password": "rahasia123"\n}',true);
+ else if(id==="hash"){crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)).then(function(b){
+  var h="",y=new Uint8Array(b);
+  for(var i=0;i<y.length;i++)h+=y[i].toString(16).padStart(2,"0");
+  ketik("200 OK",h,v.length>0)})}
+}
+var fb=document.querySelectorAll("[data-foot]");
+for(var i=0;i<fb.length;i++)fb[i].addEventListener("click",function(){filter=this.getAttribute("data-foot");home();window.scrollTo(0,0)});
+el("footEthics").addEventListener("click",function(){openRoom(29)});
+el("footReset").addEventListener("click",function(){selesai=[];localStorage.removeItem("secLabFinal");home();window.scrollTo(0,0)});
+home();
+</script>
+</body></html>
